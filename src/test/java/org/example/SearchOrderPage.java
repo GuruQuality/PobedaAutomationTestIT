@@ -3,6 +3,7 @@ package org.example;
 import com.codeborne.selenide.Condition;
 import com.codeborne.selenide.SelenideElement;
 import com.codeborne.selenide.WebDriverRunner;
+import io.qameta.allure.Step;
 import org.assertj.core.api.SoftAssertions;
 import org.openqa.selenium.support.FindBy;
 
@@ -11,7 +12,7 @@ import java.time.Duration;
 
 import static com.codeborne.selenide.Selenide.executeJavaScript;
 
-public class SearchOrderPageSelenide extends PobedaHomePageSelenide {
+public class SearchOrderPage extends PobedaHomePage {
     @FindBy(css = "label[for='searchOrderAgreeChb']")
     SelenideElement privacyPolicyCheckbox;
 
@@ -28,7 +29,7 @@ public class SearchOrderPageSelenide extends PobedaHomePageSelenide {
     private SoftAssertions softly;
 
     // Конструктор с инициализацией PageFactory
-    public SearchOrderPageSelenide() {
+    public SearchOrderPage() {
     }
 
     // Метод для "обновления" страницы после переключения окна
@@ -36,6 +37,7 @@ public class SearchOrderPageSelenide extends PobedaHomePageSelenide {
         WebDriverRunner.getWebDriver().navigate().refresh();
     }
 
+    @Step("Согласиться с приватной политикой и выполнить Поиск заказа")
     public void confirmAndSearch() throws InterruptedException {
         privacyPolicyCheckbox.shouldBe(Condition.visible, Duration.ofSeconds(80));
         removeBannerFromDOM();
@@ -43,11 +45,13 @@ public class SearchOrderPageSelenide extends PobedaHomePageSelenide {
         buttonFindOrder.click();
     }
 
+    @Step("Удалить Банер")
     public void removeBannerFromDOM() {
         executeJavaScript("document.querySelector('.common-warning')?.remove();");//С ? Элемента нет -> ничего не делает, ошибки нет
         System.out.println("✓ Баннер уничтожен");
     }
 
+    @Step("Проверить текст появившейся ошибки")
     public void errorMessageIsChecked(String expectedError) {
         this.softAssert(() ->
                 actualErrorMessage.shouldBe(Condition.visible,Duration.ofSeconds(10)).shouldBe(Condition.exactText(expectedError))

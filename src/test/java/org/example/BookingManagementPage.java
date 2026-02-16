@@ -4,60 +4,42 @@ import com.codeborne.selenide.Condition;
 import com.codeborne.selenide.Selenide;
 import com.codeborne.selenide.SelenideElement;
 import com.codeborne.selenide.WebDriverRunner;
-import com.codeborne.selenide.ex.ElementShould;
-import org.assertj.core.api.SoftAssertions;
-import org.openqa.selenium.WebElement;
+import io.qameta.allure.Step;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.function.Consumer;
 
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selenide.executeJavaScript;
 import static com.codeborne.selenide.Selenide.switchTo;
-import static org.assertj.core.api.SoftAssertions.assertSoftly;
 
-public class BookingManagementPageSelenide extends PobedaHomePageSelenide {
+public class BookingManagementPage extends PobedaHomePage {
 
-    @FindBy(className = "dp-ya8faq-root-root")
+    @FindBy(css = "[data-testid='ads-popup-close-icon']")
     private SelenideElement noThanksButtonPopup;
 
-    @FindBy(xpath = "(//*[contains(@class,'dp-rr18i4-root-root')])[2]")
+    @FindBy(xpath = "//a[contains(@class, 'root-root') and contains(text(), 'Управление бронированием')]")
     private SelenideElement bookingManagement;
 
-    @FindBy(xpath = "(//*[contains(@class,'dp-zu3w2f-root-control')])[1]")
+    @FindBy(css = "input[placeholder='Фамилия клиента']")
     SelenideElement lastNameField;
 
-    @FindBy(xpath = "(//*[contains(@class,'dp-zu3w2f-root-control')])[2]")
+    @FindBy(css = "input[placeholder='Номер бронирования или билета']")
     SelenideElement orderNumber;
 
-    @FindBy(xpath = "//button[@class='dp-tsteac-root-root-submitBtn']")
+    @FindBy(xpath = "//button[contains(@class,'root-root-submitBtn')]")
     SelenideElement buttonSearchBM;
 
-    @FindBy(css = "label[for='searchOrderAgreeChb']")
-    SelenideElement privacyPolicyCheckbox;
-
-    @FindBy(xpath = "//button[@class='btn btn_search btn_search--order btn_formSearch btn_formSearch_js']")
-    SelenideElement buttonFindOrder;
-
-    private String url = "https://pobeda.aero";
-
-    WebElement elementTest2;
     private String urlBookingManagement = "https://www.flypobeda.ru/services/booking-management";
 
     private String originalWindow;
 
     //Константы Заголовков в Блоке Информация
-    private static final String EXPECTED_ORDER_NUMBER = "Номер заказа или билета";
+    private static final String EXPECTED_ORDER_NUMBER = "Номер бронирования или билета";
     private static final String EXPECTED_LAST_NAME_FIELD = "Фамилия клиента";
-    private static final String EXPECTED_BUTTON_SEARCH_BM = "Поиск";
+    private static final String EXPECTED_BUTTON_SEARCH_BM = "ПОИСК";
 
-    // Конструктор с инициализацией PageFactory
-    public BookingManagementPageSelenide() {
+    public BookingManagementPage() {
     }
 
     // Метод для "обновления" страницы после переключения окна
@@ -65,13 +47,15 @@ public class BookingManagementPageSelenide extends PobedaHomePageSelenide {
         WebDriverRunner.getWebDriver().navigate().refresh();
     }
 
-
+    @Step("Закрыть всплывающий Pop-up")
     public void closePromoPopup() {
+        noThanksButtonPopup.shouldBe(Condition.visible, Duration.ofSeconds(10));
         if (noThanksButtonPopup.isDisplayed()) {
             noThanksButtonPopup.click();
         }
     }
 
+    @Step("Проскролить до блока «Управление бронированием»")
     public void scrollAndClickBookingManagement() throws InterruptedException {
         executeJavaScript("arguments[0].scrollIntoView(true);", bookingManagement);
         bookingManagement.click();
@@ -85,12 +69,12 @@ public class BookingManagementPageSelenide extends PobedaHomePageSelenide {
                 .isEqualTo(urlBookingManagement);
     }
 
-    //Проверка наличия полей «Номер заказа или билета», «Фамилия клиента» и кнопки «Поиск»
+    @Step("Проверить наличие полей «Номер заказа или билета», «Фамилия клиента» и кнопки «Поиск»")
     public void BookingManagementIsDisplayed() {
         this.softAssert(() ->
                 orderNumber
                         .shouldBe(Condition.visible, Duration.ofSeconds(10))
-                        .shouldHave(attribute("placeholder",EXPECTED_ORDER_NUMBER))
+                        .shouldHave(attribute("placeholder", EXPECTED_ORDER_NUMBER))
         );
         this.softAssert(() ->
                 lastNameField
@@ -99,11 +83,12 @@ public class BookingManagementPageSelenide extends PobedaHomePageSelenide {
         );
         this.softAssert(() ->
                 buttonSearchBM
-                        .shouldBe(Condition.visible, Duration.ofSeconds(10))
-                        .shouldHave(attribute("placeholder", EXPECTED_BUTTON_SEARCH_BM))
+                        .shouldBe(exist, Duration.ofSeconds(10))
+                        .shouldHave(text(EXPECTED_BUTTON_SEARCH_BM))
         );
     }
 
+    @Step("Заполнить поля «Номер заказа или билета», «Фамилия клиента» и кликнуть Поиск")
     public void fillSearchFormAndSubmit() throws InterruptedException {
         //refreshPage();
         orderNumber.shouldBe(visible).setValue("XXXXXX");
@@ -116,16 +101,17 @@ public class BookingManagementPageSelenide extends PobedaHomePageSelenide {
         // Переключаемся на другую вкладку
         switchTo().window(1);
 
-        SearchOrderPageSelenide searchOrderPageSelenide = Selenide.page(new SearchOrderPageSelenide());
+        SearchOrderPage searchOrderPageSelenide = Selenide.page(new SearchOrderPage());
         searchOrderPageSelenide.confirmAndSearch();
 
         // Возвращаемся на сохраненную вкладку
         //switchTo().window(originalWindow);
     }
 
+    @Step("Проверить появления ошибки 'Заказ с указанными параметрами не найден'")
     public void errorMessageDisplayed(String expectedError) {
         try {
-            SearchOrderPageSelenide searchOrderPageSelenide = Selenide.page(new SearchOrderPageSelenide());
+            SearchOrderPage searchOrderPageSelenide = Selenide.page(new SearchOrderPage());
             searchOrderPageSelenide.setErrors(this.errors);
             searchOrderPageSelenide.errorMessageIsChecked(expectedError);
             //searchOrderPageSelenide.getSoftlyResult();

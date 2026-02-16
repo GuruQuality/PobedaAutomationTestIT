@@ -1,6 +1,8 @@
 package org.example;
 
 import com.codeborne.selenide.SelenideElement;
+import io.qameta.allure.Description;
+import io.qameta.allure.Step;
 import org.assertj.core.api.SoftAssertions;
 import org.openqa.selenium.support.FindBy;
 
@@ -8,7 +10,7 @@ import java.time.Duration;
 
 import static com.codeborne.selenide.Condition.*;
 
-public class PobedaSearchPageSelenide extends PobedaHomePageSelenide {
+public class PobedaSearchPage extends PobedaHomePage {
     @FindBy(xpath = "(//*[@placeholder='Откуда'])[1]")
     SelenideElement fromField;
 
@@ -21,7 +23,7 @@ public class PobedaSearchPageSelenide extends PobedaHomePageSelenide {
     @FindBy(xpath = "(//*[@placeholder='Обратно'])[1]")
     SelenideElement arrivalDate;
 
-    @FindBy(xpath = "//button[contains(@class,'dp-14pgyec-root-root-root')]")
+    @FindBy(xpath = "//button[contains(@class,'dp-1ye1u0p-root-root-root')]")
     SelenideElement searchButton;
 
     @FindBy(xpath = "(//*[contains(@class,'dp-1dr6zbu-root')])[7]")
@@ -38,11 +40,11 @@ public class PobedaSearchPageSelenide extends PobedaHomePageSelenide {
         this.softly = softly;
     }
 
-    // Конструктор с инициализацией PageFactory
-    public PobedaSearchPageSelenide() {
+    public PobedaSearchPage() {
     }
 
-    //Проверка полей блока Поиск
+    @Step("Проверить наличие блока с поиском билета")
+    @Description("Шаг проверяет видимость полей 'Откуда', 'Куда','Туда','Обратно'")
     public void verifySearchBlock() {
         fromField.shouldBe(visible, Duration.ofSeconds(10));
         fromField.shouldBe(visible.because("Отсутствует поле Откуда"));
@@ -51,17 +53,20 @@ public class PobedaSearchPageSelenide extends PobedaHomePageSelenide {
         arrivalDate.shouldBe(visible.because("Отсутствует поле Дата вылета Обратно"));
     }
 
+    @Step("Ввести город отправления: '{city}' и город назначения: '{city2}'")
+    @Description("Шаг заполняет поля 'откуда' и 'куда' в блоке с поиском билета")
     public void enterToCity(String city, String city2) {
         fromField.setValue(city);
         toField.setValue(city2);
     }
 
-    // Нажатие Кнопки Поиска
+    @Step("Нажать кнопку поиска билетов")
     public void clickSearch() {
         searchButton.click();
     }
 
-    //Проверка, что около поля «Туда» появилась красная обводка
+    @Step("Проверить валидацию формы: поле даты вылета должно подсвечиваться красным (обязательное поле)")    //Проверка, что около поля «Туда» появилась красная обводка
+    @Description("Шаг проверяет обязательность заполнения поля 'даты вылета'")
     public boolean hasRedBorderOnDepartureDate() {
         //Получаем значения для дальнейшего использования
         String borderColor = redBorderItem.getCssValue("border-color");
@@ -71,6 +76,8 @@ public class PobedaSearchPageSelenide extends PobedaHomePageSelenide {
         //ожидаемый цвет в виде строки "rgb(213, 0, 98)"
     }
 
+    @Step("Закрыть Pop-up")
+    @Description("Шаг закрывает всплывающее окно рекламы")
     public void closePromoPopup() {
         if (noThanksButtonPopup.isDisplayed()) {
             noThanksButtonPopup.click();

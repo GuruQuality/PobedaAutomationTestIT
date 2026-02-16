@@ -1,25 +1,14 @@
 package org.example;
 
-import com.codeborne.selenide.Condition;
-import com.codeborne.selenide.Selenide;
-import com.codeborne.selenide.SelenideElement;
-import com.codeborne.selenide.WebDriverRunner;
 import com.codeborne.selenide.ex.ElementShould;
 import org.assertj.core.api.SoftAssertions;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.FindBy;
 
-import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 
-import static com.codeborne.selenide.Condition.text;
-import static com.codeborne.selenide.Condition.visible;
-import static com.codeborne.selenide.Selenide.executeJavaScript;
-import static com.codeborne.selenide.Selenide.switchTo;
 import static org.assertj.core.api.SoftAssertions.assertSoftly;
 
-public abstract class AbstractPageSelenide {
+public abstract class AbstractPage {
     protected SoftAssertions softly;
     protected List<AssertionError> errors = new ArrayList<>();
 

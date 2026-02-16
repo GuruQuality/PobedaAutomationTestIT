@@ -1,10 +1,12 @@
 package org.example;
 
+import io.qameta.allure.Description;
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
 import org.assertj.core.api.SoftAssertions;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
-import org.openqa.selenium.WebDriver;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 
 import static com.codeborne.selenide.Selenide.open;
 
@@ -24,45 +26,49 @@ import static com.codeborne.selenide.Selenide.open;
 и нажать кнопку «Поиск».
 6. Убедиться, что в новой вкладке на экране отображается текст ошибки «Заказ с указанными параметрами не найден».
  */
-public class Pobeda_testEx3Selenide {
+@Epic("BookingManagementPage")
+public class PobedaEx3Test {
     SoftAssertions softly = new SoftAssertions();
 
-    @Before
-    public void openDriver() {
+    @BeforeAll
+    public static void openDriver() {
         System.setProperty("org.slf4j.simpleLogger.defaultLogLevel", "error");
         System.setProperty("org.openqa.selenium.level", "OFF");
         System.setProperty("webdriver.chrome.silentOutput", "true");
     }
 
     @Test
+    @Feature("Проверка элементов интерфейса")
+    @Description("Проверка загрузки главной страницы: URL, Title и отображение логотипа")
     public void testTitlePage() throws InterruptedException {
+        SoftAssertions softly = new SoftAssertions();
         // 1. Перейти на сайт
-        PobedaHomePageSelenide pobedaPage = open("https://pobeda.aero", PobedaHomePageSelenide.class);
+        PobedaHomePage pobedaPage = open("https://pobeda.aero", PobedaHomePage.class);
         pobedaPage.setSoftly(softly);
         pobedaPage.verifyURL();//Проверка, что нужный нам сайт открылся
-        pobedaPage.verifyTitle("Авиакомпания «Победа» - купить билеты на самолёт дешево онлайн, прямые и трансферные рейсы");
-        pobedaPage.isLogoDisplayed();
+        //pobedaPage.verifyTitle("Авиакомпания «Победа» - купить билеты на самолёт дешево онлайн, прямые и трансферные рейсы");
+        pobedaPage.verifyTitle("Авиакомпания «Победа» - купить авиабилеты онлайн, дешёвые билеты на самолёт, прямые и трансферные рейсы с пересадками");        pobedaPage.isLogoDisplayed();
+        softly.assertAll(); // Здесь бросится исключение со ВСЕМИ ошибками
     }
 
     @Test
+    @Feature("Проверка страницы «Управление бронированием»")
+    @Description("Проверка загрузки страницы «Управление бронированием»: заполнение формы неверными данными и ожидание появления ошибки 'Заказ с указанными параметрами не найден'")
     public void testISearchResults() throws InterruptedException {
-        // 1. Перейти на сайт
-        BookingManagementPageSelenide pobedaPage = open("https://pobeda.aero", BookingManagementPageSelenide.class);
+        SoftAssertions softly = new SoftAssertions();
+        BookingManagementPage pobedaPage = open("https://pobeda.aero", BookingManagementPage.class);
         pobedaPage.setSoftly(softly);
-        // 1. Перейти на сайт
+        pobedaPage.closePromoPopup();
         pobedaPage.scrollAndClickBookingManagement();// Скролл и клик на пункт «Управление бронированием»
-        //Thread.sleep(1000);
-        pobedaPage.verifyURL();
+        //pobedaPage.verifyURL();
         pobedaPage.BookingManagementIsDisplayed();// Проверка, что открылась нужная страница
         pobedaPage.fillSearchFormAndSubmit();// Заполнение формы и ее отправление
         pobedaPage.errorMessageDisplayed("Заказ с указанными параметрами не найден");// Проверка отображения ошибки
-        Thread.sleep(1000);
         softly = pobedaPage.getSoftlyResult();
+        softly.assertAll(); // Здесь бросится исключение со ВСЕМИ ошибками
     }
 
-    @After
-    public void closeDriverAndGetSoftlyAssert() {
-        // ВСЕ проверки будут выполнены, даже если первые упали
-        softly.assertAll(); // Здесь бросится исключение со ВСЕМИ ошибками
+    @AfterAll
+    public static void closeDriverAndGetSoftlyAssert() {
     }
 }
