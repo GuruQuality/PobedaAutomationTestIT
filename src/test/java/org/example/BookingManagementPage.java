@@ -5,6 +5,7 @@ import com.codeborne.selenide.Selenide;
 import com.codeborne.selenide.SelenideElement;
 import com.codeborne.selenide.WebDriverRunner;
 import io.qameta.allure.Step;
+import ru.testit.annotations.Description;
 import org.openqa.selenium.support.FindBy;
 
 import java.time.Duration;
@@ -48,6 +49,7 @@ public class BookingManagementPage extends PobedaHomePage {
     }
 
     @Step("Закрыть всплывающий Pop-up")
+    @Description("Закрыть всплывающий Pop-up")
     public void closePromoPopup() {
         noThanksButtonPopup.shouldBe(Condition.visible, Duration.ofSeconds(10));
         if (noThanksButtonPopup.isDisplayed()) {
@@ -56,6 +58,7 @@ public class BookingManagementPage extends PobedaHomePage {
     }
 
     @Step("Проскролить до блока «Управление бронированием»")
+    @Description("Проскролить до блока «Управление бронированием»")
     public void scrollAndClickBookingManagement() throws InterruptedException {
         executeJavaScript("arguments[0].scrollIntoView(true);", bookingManagement);
         bookingManagement.click();
@@ -70,6 +73,7 @@ public class BookingManagementPage extends PobedaHomePage {
     }
 
     @Step("Проверить наличие полей «Номер заказа или билета», «Фамилия клиента» и кнопки «Поиск»")
+    @Description("Проверить наличие полей «Номер заказа или билета», «Фамилия клиента» и кнопки «Поиск»")
     public void BookingManagementIsDisplayed() {
         this.softAssert(() ->
                 orderNumber
@@ -89,6 +93,7 @@ public class BookingManagementPage extends PobedaHomePage {
     }
 
     @Step("Заполнить поля «Номер заказа или билета», «Фамилия клиента» и кликнуть Поиск")
+    @Description("Заполнить поля «Номер заказа или билета», «Фамилия клиента» и кликнуть Поиск")
     public void fillSearchFormAndSubmit() throws InterruptedException {
         //refreshPage();
         orderNumber.shouldBe(visible).setValue("XXXXXX");
@@ -109,6 +114,7 @@ public class BookingManagementPage extends PobedaHomePage {
     }
 
     @Step("Проверить появления ошибки 'Заказ с указанными параметрами не найден'")
+    @Description("Проверить появления ошибки 'Заказ с указанными параметрами не найден'")
     public void errorMessageDisplayed(String expectedError) {
         try {
             SearchOrderPage searchOrderPageSelenide = Selenide.page(new SearchOrderPage());

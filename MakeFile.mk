@@ -1,6 +1,9 @@
 test:
 	mvn test
 
+test-with-export-to-testit:
+	mvn clean test -DadapterMode=2 -Ddebug=true
+
 report:
 	mvn allure:report
 
@@ -12,4 +15,3 @@ serve:
 
 #новый прогон с сохранением history в тренды после запускаем serve
 test-and-report: test report save-history
-

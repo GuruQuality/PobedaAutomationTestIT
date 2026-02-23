@@ -1,12 +1,15 @@
 package org.example;
 
-import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
 import org.assertj.core.api.SoftAssertions;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
+import ru.testit.annotations.Description;
+import ru.testit.annotations.DisplayName;
 import org.junit.jupiter.api.Test;
+import ru.testit.annotations.ExternalId;
+import ru.testit.annotations.Tags;
 
 import static com.codeborne.selenide.Selenide.open;
 /*
@@ -18,8 +21,9 @@ import static com.codeborne.selenide.Selenide.open;
 3. Навести мышку на пункт «Информация».
 4. Убедиться, что появилось всплывающее окно, которое содержит следующие заголовки: «Подготовка к полету», «Полезная информация», «О компании».
  */
-@Epic("PobedaHomePage")
 //@Description("Проверка загрузки главной страницы и всплывающего окна Информация")
+//@Epic("PobedaHome")
+@Description("PobedaHome")
 public class PobedaEx1Test {
 
     @BeforeAll
@@ -30,8 +34,11 @@ public class PobedaEx1Test {
     }
 
     @Test
-    @Feature("Проверка элементов интерфейса")
-    @Description("Проверка загрузки главной страницы: URL, Title и отображение логотипа")
+    @ExternalId("Проверка элементов интерфейса")
+    //@Feature("Проверка элементов интерфейса")
+    @DisplayName("Проверка загрузки главной страницы: URL, Title и отображение логотипа")
+    //@Description("Проверка загрузки главной страницы: URL, Title и отображение логотипа")
+    @Tags("smoke")
     public void testTitlePage() throws InterruptedException {
         SoftAssertions softly = new SoftAssertions();
         // 1. Перейти на сайт
@@ -45,8 +52,11 @@ public class PobedaEx1Test {
     }
 
     @Test
-    @Feature("Проверка заголовков  раздела 'Информация'")
-    @Description("Проверка всплывающего окна при наведении на пункт 'Информация'")
+    @ExternalId("Проверка заголовков  раздела 'Информация'")
+    //@Feature("Проверка заголовков  раздела 'Информация'")
+    @DisplayName("Проверка всплывающего окна при наведении на пункт 'Информация'")
+    //@Description("Проверка всплывающего окна при наведении на пункт 'Информация'")
+    @Tags("smoke")
     public void testInformationPopup() {
         SoftAssertions softly = new SoftAssertions();
         // 1. Перейти на сайт

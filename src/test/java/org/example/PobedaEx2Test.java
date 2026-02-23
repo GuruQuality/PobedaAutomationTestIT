@@ -1,12 +1,14 @@
 package org.example;
 
-import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
 import org.assertj.core.api.SoftAssertions;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+import ru.testit.annotations.Description;
+import ru.testit.annotations.DisplayName;
+import ru.testit.annotations.ExternalId;
 
 import static com.codeborne.selenide.Selenide.open;
 
@@ -23,7 +25,8 @@ import static com.codeborne.selenide.Selenide.open;
 5. Нажать кнопку «Поиск».
 6. Убедиться, что около поля «Туда» появилась красная обводка.
  */
-@Epic("PobedaSearchPage")
+//@Epic("PobedaSearchPage")
+@Description("PobedaSearchPage")
 public class PobedaEx2Test {
     @BeforeAll
     public static void openDriver() {
@@ -33,8 +36,10 @@ public class PobedaEx2Test {
     }
 
     @Test
-    @Feature("Проверка элементов интерфейса")
-    @Description("Проверка загрузки главной страницы: URL, Title и отображение логотипа")
+    //@Feature("Проверка элементов интерфейса")
+    @ExternalId("Проверка элементов интерфейса")
+    //@Description("Проверка загрузки главной страницы: URL, Title и отображение логотипа")
+    @DisplayName("Проверка загрузки главной страницы: URL, Title и отображение логотипа")
     public void testTitlePage() {
         SoftAssertions softly = new SoftAssertions();
         // 1. Перейти на сайт
@@ -47,8 +52,10 @@ public class PobedaEx2Test {
     }
 
     @Test
-    @Feature("Проверка функциональности поиска авиабилетов ")
-    @Description("Проверка функциональности поиска авиабилетов на сайте Победа: валидация информационного блока, заполнение маршрута и проверка обязательных полей")
+    //@Feature("Проверка функциональности поиска авиабилетов ")
+    @ExternalId("Проверка функциональности поиска авиабилетов ")
+    //@Description("Проверка функциональности поиска авиабилетов на сайте Победа: валидация информационного блока, заполнение маршрута и проверка обязательных полей")
+    @DisplayName("Проверка функциональности поиска авиабилетов на сайте Победа: валидация информационного блока, заполнение маршрута и проверка обязательных полей")
     public void testISearchBlock() {
         SoftAssertions softly = new SoftAssertions();
         // 1. Перейти на сайт

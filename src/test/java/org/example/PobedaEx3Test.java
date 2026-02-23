@@ -1,12 +1,14 @@
 package org.example;
 
-import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
 import org.assertj.core.api.SoftAssertions;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+import ru.testit.annotations.Description;
+import ru.testit.annotations.DisplayName;
+import ru.testit.annotations.ExternalId;
 
 import static com.codeborne.selenide.Selenide.open;
 
@@ -26,7 +28,8 @@ import static com.codeborne.selenide.Selenide.open;
 и нажать кнопку «Поиск».
 6. Убедиться, что в новой вкладке на экране отображается текст ошибки «Заказ с указанными параметрами не найден».
  */
-@Epic("BookingManagementPage")
+//@Epic("BookingManagementPage")
+@Description("BookingManagementPage")
 public class PobedaEx3Test {
     SoftAssertions softly = new SoftAssertions();
 
@@ -38,8 +41,10 @@ public class PobedaEx3Test {
     }
 
     @Test
-    @Feature("Проверка элементов интерфейса")
-    @Description("Проверка загрузки главной страницы: URL, Title и отображение логотипа")
+    //@Feature("Проверка элементов интерфейса")
+    @ExternalId("Проверка элементов интерфейса")
+    //@Description("Проверка загрузки главной страницы: URL, Title и отображение логотипа")
+    @DisplayName("Проверка загрузки главной страницы: URL, Title и отображение логотипа")
     public void testTitlePage() throws InterruptedException {
         SoftAssertions softly = new SoftAssertions();
         // 1. Перейти на сайт
@@ -52,8 +57,10 @@ public class PobedaEx3Test {
     }
 
     @Test
-    @Feature("Проверка страницы «Управление бронированием»")
-    @Description("Проверка загрузки страницы «Управление бронированием»: заполнение формы неверными данными и ожидание появления ошибки 'Заказ с указанными параметрами не найден'")
+    //@Feature("Проверка страницы «Управление бронированием»")
+    @ExternalId("Проверка страницы «Управление бронированием»")
+    //@Description("Проверка загрузки страницы «Управление бронированием»: заполнение формы неверными данными и ожидание появления ошибки 'Заказ с указанными параметрами не найден'")
+    @DisplayName("Проверка загрузки страницы «Управление бронированием»: заполнение формы неверными данными и ожидание появления ошибки 'Заказ с указанными параметрами не найден'")
     public void testISearchResults() throws InterruptedException {
         SoftAssertions softly = new SoftAssertions();
         BookingManagementPage pobedaPage = open("https://pobeda.aero", BookingManagementPage.class);

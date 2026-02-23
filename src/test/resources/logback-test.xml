@@ -1,0 +1,5 @@
+<configuration>
+    <root level="INFO"/>
+    <logger name="ru.testit" level="DEBUG"/>
+    <logger name="org.asynchttpclient" level="DEBUG"/>
+</configuration>

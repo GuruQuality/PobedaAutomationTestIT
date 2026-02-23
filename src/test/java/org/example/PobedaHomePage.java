@@ -1,10 +1,11 @@
 package org.example;
 
+import com.codeborne.selenide.Condition;
 import com.codeborne.selenide.Selenide;
 import com.codeborne.selenide.SelenideElement;
 import com.codeborne.selenide.WebDriverRunner;
 import io.qameta.allure.Step;
-import io.qameta.allure.Description;
+import ru.testit.annotations.Description;
 import org.openqa.selenium.support.FindBy;
 
 import java.time.Duration;
@@ -86,6 +87,7 @@ public class PobedaHomePage extends AbstractPage {
     @Description("Шаг проверяет соответствие текста заголовков блока Информация ожидаемым Константам")
     //Проверка заголовков в Popup 'Информация'
     public void verifyPopupHeaders() {
+        flightPreparation.shouldBe(Condition.visible, Duration.ofSeconds(10));
         assertSoftly(softly -> {
             // Selenide сам выбросит сообщение, но его нельзя кастомизировать
             flightPreparation.shouldHave(text(EXPECTED_FLIGHT_PREP));
