@@ -17,7 +17,7 @@ import static org.assertj.core.api.SoftAssertions.assertSoftly;
 
 public class PobedaHomePage extends AbstractPage {
 
-    @FindBy(xpath = "//canvas")
+    @FindBy(xpath = "//img[contains(@src, 'logo-rus-white')]")
     SelenideElement logo2;
 
     @FindBy(xpath = "//a[@href='/information']")

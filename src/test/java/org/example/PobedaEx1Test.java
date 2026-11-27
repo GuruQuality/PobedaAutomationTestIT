@@ -16,7 +16,7 @@ import static com.codeborne.selenide.Selenide.open;
 Задание №1. Page Object. Всплывающее окно
 1. Перейти на сайт pobeda.aero.
 2. Убедиться, что сайт открылся:
-а) текст заголовка страницы: Авиакомпания «Победа» - купить билеты на самолёт дешево онлайн, прямые и трансферные рейсы;
+а) текст заголовка страницы: Купить авиабилеты онлайн, дешёвые билеты на самолёт - Авиакомпания «Победа»;
 б) на странице есть логотип Победы.
 3. Навести мышку на пункт «Информация».
 4. Убедиться, что появилось всплывающее окно, которое содержит следующие заголовки: «Подготовка к полету», «Полезная информация», «О компании».
@@ -39,14 +39,14 @@ public class PobedaEx1Test {
     @DisplayName("Проверка загрузки главной страницы: URL, Title и отображение логотипа")
     //@Description("Проверка загрузки главной страницы: URL, Title и отображение логотипа")
     @Tags("smoke")
-    public void testTitlePage() throws InterruptedException {
+    public void testTitlePage() {
         SoftAssertions softly = new SoftAssertions();
         // 1. Перейти на сайт
-        PobedaHomePage pobedaPage = open("https://pobeda.aero", PobedaHomePage.class);
+        PobedaHomePage pobedaPage = open("https://www.flypobeda.ru", PobedaHomePage.class);
         pobedaPage.setSoftly(softly);
         pobedaPage.verifyURL();//Проверка, что нужный нам сайт открылся
         //pobedaPage.verifyTitle("Авиакомпания «Победа» - купить билеты на самолёт дешево онлайн, прямые и трансферные рейсы");
-        pobedaPage.verifyTitle("Авиакомпания «Победа» - купить авиабилеты онлайн, дешёвые билеты на самолёт, прямые и трансферные рейсы с пересадками");
+        pobedaPage.verifyTitle("Купить авиабилеты онлайн, дешёвые билеты на самолёт - Авиакомпания «Победа»");
         pobedaPage.isLogoDisplayed();
         softly.assertAll(); // Здесь бросится исключение со ВСЕМИ ошибками
     }
