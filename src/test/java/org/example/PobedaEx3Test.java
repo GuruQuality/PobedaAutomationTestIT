@@ -52,7 +52,8 @@ public class PobedaEx3Test {
         pobedaPage.setSoftly(softly);
         pobedaPage.verifyURL();//Проверка, что нужный нам сайт открылся
         //pobedaPage.verifyTitle("Авиакомпания «Победа» - купить билеты на самолёт дешево онлайн, прямые и трансферные рейсы");
-        pobedaPage.verifyTitle("Авиакомпания «Победа» - купить авиабилеты онлайн, дешёвые билеты на самолёт, прямые и трансферные рейсы с пересадками");        pobedaPage.isLogoDisplayed();
+        pobedaPage.verifyTitle("Купить авиабилеты онлайн, дешёвые билеты на самолёт - Авиакомпания «Победа»");
+        pobedaPage.isLogoDisplayed();
         softly.assertAll(); // Здесь бросится исключение со ВСЕМИ ошибками
     }
 

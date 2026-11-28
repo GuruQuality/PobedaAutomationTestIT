@@ -26,7 +26,7 @@ public class PobedaSearchPage extends PobedaHomePage {
     @FindBy(xpath = "//button[contains(@class,'dp-1ye1u0p-root-root-root')]")
     SelenideElement searchButton;
 
-    @FindBy(xpath = "(//*[contains(@class,'dp-1dr6zbu-root')])[7]")
+    @FindBy(xpath = "(//*[contains(@class,'dp-5s2phb-root')])[8]")
     SelenideElement redBorderItem;
 
     @FindBy(className = "dp-ya8faq-root-root")
