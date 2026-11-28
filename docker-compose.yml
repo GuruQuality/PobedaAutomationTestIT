@@ -1,0 +1,70 @@
+# Запуск UI-автотестов PobedaAutomationTestIT (Selenide + JUnit 5 + Allure + TestIT) в контейнерах:
+#   tests  -> Maven + JDK 21, здесь выполняется mvn test
+#   chrome -> Selenium Grid standalone-chrome, здесь живёт браузер (тесты не headless)
+#
+# Примеры:
+#   docker compose up -d chrome                        # поднять браузер
+#   docker compose run --rm tests                      # прогнать все тесты
+#   TEST_CLASS=PobedaEx1Test docker compose run --rm tests
+#   ADAPTER_MODE=0 docker compose run --rm tests       # не отправлять результаты в TestIT
+#   docker compose run --rm tests mvn -B test allure:report
+#   docker compose down                                # остановить
+#
+# Наблюдать за браузером: http://localhost:7900 (noVNC, без пароля)
+
+name: pobeda-automation-tests
+
+services:
+  chrome:
+    image: selenium/standalone-chrome:latest
+    shm_size: "2gb"
+    environment:
+      SE_SCREEN_WIDTH: "1920"
+      SE_SCREEN_HEIGHT: "1080"
+      SE_SCREEN_DEPTH: "24"
+      SE_NODE_MAX_SESSIONS: "1"
+      SE_NODE_SESSION_TIMEOUT: "600"
+      SE_START_VNC: "true"
+      SE_VNC_NO_PASSWORD: "1"
+    ports:
+      - "4444:4444"   # Selenium Grid (для отладки с хоста)
+      - "7900:7900"   # noVNC: смотреть, что делает браузер
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:4444/status | grep -q '\"ready\": true'"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 15s
+    restart: unless-stopped
+
+  tests:
+    image: maven:3.9-eclipse-temurin-21
+    working_dir: /workspace
+    depends_on:
+      chrome:
+        condition: service_healthy
+    volumes:
+      - .:/workspace              # исходники + target/ (Allure/surefire-отчёты останутся на хосте)
+      - maven-cache:/root/.m2     # кэш зависимостей; путь /root/.m2 важен из-за -javaagent в pom.xml
+    environment:
+      MAVEN_OPTS: "-Dfile.encoding=UTF-8"
+      LANG: "C.UTF-8"
+      # Настройки Selenide передаются через JAVA_TOOL_OPTIONS, а не аргументами mvn:
+      # эту переменную читает любая JVM, включая forked-JVM Surefire, поэтому настройки
+      # не теряются, даже если command переопределён, например:
+      #   docker compose run --rm tests mvn -B test allure:report
+      JAVA_TOOL_OPTIONS: >-
+        -Dselenide.remote=${SELENIDE_REMOTE:-http://chrome:4444}
+        -Dselenide.browser=${SELENIDE_BROWSER:-chrome}
+        -Dselenide.browserSize=${SELENIDE_BROWSER_SIZE:-1920x1080}
+        -Dselenide.pageLoadTimeout=${SELENIDE_PAGE_LOAD_TIMEOUT:-120000}
+        -Dselenide.timeout=${SELENIDE_TIMEOUT:-10000}
+    command:
+      - mvn
+      - -B
+      - test
+      - "-Dtest=${TEST_CLASS:-*Test}"
+      - "-DadapterMode=${ADAPTER_MODE:-2}"
+
+volumes:
+  maven-cache:
